@@ -141,8 +141,8 @@ else:
     evt_es = np.nan
     print("Warning: ES undefined (xi >= 1)")
 
-print("EVT VaR: ", -evt_var)
-print("EVT_ES: ", -evt_es)
+print("EVT VaR: ", evt_var)
+print("EVT_ES: ", evt_es)
 
 
 # %%
@@ -271,4 +271,22 @@ print(f"EVT ES: {-evt_es:.4f}")
 print(f"\nBreach Rate: {breach_rate:.4f}")
 print(f"Kupiec p-value: {p_value:.4f}")
 
+# ==============================
+# EXPORT VARIABLES FOR DASHBOARD
+# ==============================
 
+def get_results():
+    return {
+        "portfolio_pnl": portfolio_pnl,
+        "portfolio_pnl_t": portfolio_pnl_t,
+        "var_95": var_95,
+        "var_95_t": var_95_t,
+        "evt_var": -evt_var,
+        "es_95": es_95,
+        "es_95_t": es_95_t,
+        "evt_es": -evt_es,
+        "pct_contribution": pct_contribution,
+        "actual_returns": actual_returns,
+        "backtest_var": backtest_var,
+        "breaches": breaches
+    }
